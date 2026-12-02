@@ -28,12 +28,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Install Android SDK platform 37
+      - name: Accept Android SDK licenses
         run: |
           SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
-          echo "Using $SDKM"
           yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "platforms;android-37" "build-tools;36.0.0"
+          "$SDKM" --list 2>/dev/null | grep "platforms;android-3[5-9]" || true
 
       - name: Prepare build
         working-directory: ${{ env.PROJECT_DIR }}
